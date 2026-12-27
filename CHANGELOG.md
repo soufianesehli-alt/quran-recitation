@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased] — Stage A: evaluation of existing models (2026-12-27)
+- `eval/STAGE_A_REPORT.md` and `eval/results/stage_a_summary.json`. On 786 RetaSy learner
+  recitations, the FastConformer char-CTC (CC BY 4.0) beats the current Whisper engine: word
+  error on correct recitations 31% vs 61%, AUROC 0.688 vs 0.668, about 20x faster on CPU.
+  Prompting Whisper with the expected text lowers error detection (AUROC 0.625).
+- On qdat_bench (5:109), phoneme CTC models reach 0.89–0.98 exact on natural madd, 0.77–0.80
+  on madd munfasil, 0.70–0.78 on madd 'arid, about 0.70 on ikhfa ghunnah, and 0.94 on
+  qalqalah (Muaalem). No variable rule reaches 90%, so tajweed stays warning-only.
+- Pseudo-streaming replay: 51 ms median per 0.5 s tick on CPU; only 59% of shown words are
+  stable, which needs delayed confirmation (stage B). Not measured on a phone yet.
+
 ## [Unreleased] — Plan for a phonetic (CTC) engine (2026-12-27)
 - `docs/CTC_PLAN.md`: verified survey of Quran CTC/phoneme models, datasets and tools (licences
   read on 2026-12-27), target architecture (streaming word CTC + phoneme CTC at each waqf),

@@ -1,0 +1,555 @@
+{
+ "date": "2026-12-27",
+ "word_level_retasy": {
+  "n_mapped": 786,
+  "models": {
+   "ridlo": {
+    "model": "ridlo",
+    "n": 786,
+    "word_err": {
+     "auroc": 0.5605,
+     "at_ffr_5pct": {
+      "threshold": 1.0,
+      "recall_in_correct": 0.0,
+      "precision": NaN,
+      "false_flag_rate": 0.0
+     },
+     "at_ffr_10pct": {
+      "threshold": 1.0,
+      "recall_in_correct": 0.0,
+      "precision": NaN,
+      "false_flag_rate": 0.0
+     }
+    },
+    "diac_err": {
+     "auroc": 0.6658,
+     "at_ffr_5pct": {
+      "threshold": 0.6667,
+      "recall_in_correct": 0.1119,
+      "precision": 0.75,
+      "false_flag_rate": 0.0448
+     },
+     "at_ffr_10pct": {
+      "threshold": 0.6111,
+      "recall_in_correct": 0.1772,
+      "precision": 0.6847,
+      "false_flag_rate": 0.098
+     }
+    },
+    "gop": {
+     "auroc": 0.6409,
+     "at_ffr_5pct": {
+      "threshold": 0.8179,
+      "recall_in_correct": 0.0769,
+      "precision": 0.6875,
+      "false_flag_rate": 0.042
+     },
+     "at_ffr_10pct": {
+      "threshold": 0.5776,
+      "recall_in_correct": 0.1935,
+      "precision": 0.7034,
+      "false_flag_rate": 0.098
+     }
+    },
+    "gop_harakat": {
+     "auroc": 0.6483,
+     "at_ffr_5pct": {
+      "threshold": 1.2297,
+      "recall_in_correct": 0.1002,
+      "precision": 0.7167,
+      "false_flag_rate": 0.0476
+     },
+     "at_ffr_10pct": {
+      "threshold": 0.9626,
+      "recall_in_correct": 0.1888,
+      "precision": 0.6983,
+      "false_flag_rate": 0.098
+     }
+    },
+    "mean_word_err_on_correct": 0.8923,
+    "share_correct_with_any_word_error": 0.9944,
+    "ms_per_clip": 41.2,
+    "realtime_factor": 0.0106
+   },
+   "fastconf": {
+    "model": "fastconf",
+    "n": 786,
+    "word_err": {
+     "auroc": 0.6763,
+     "at_ffr_5pct": {
+      "threshold": 1.0,
+      "recall_in_correct": 0.0,
+      "precision": NaN,
+      "false_flag_rate": 0.0
+     },
+     "at_ffr_10pct": {
+      "threshold": 1.0,
+      "recall_in_correct": 0.0,
+      "precision": NaN,
+      "false_flag_rate": 0.0
+     }
+    },
+    "diac_err": {
+     "auroc": 0.6879,
+     "at_ffr_5pct": {
+      "threshold": 0.5278,
+      "recall_in_correct": 0.1585,
+      "precision": 0.8,
+      "false_flag_rate": 0.0476
+     },
+     "at_ffr_10pct": {
+      "threshold": 0.3846,
+      "recall_in_correct": 0.3007,
+      "precision": 0.7866,
+      "false_flag_rate": 0.098
+     }
+    },
+    "gop": {
+     "auroc": 0.6794,
+     "at_ffr_5pct": {
+      "threshold": 1.0201,
+      "recall_in_correct": 0.1375,
+      "precision": 0.7973,
+      "false_flag_rate": 0.042
+     },
+     "at_ffr_10pct": {
+      "threshold": 0.7769,
+      "recall_in_correct": 0.2354,
+      "precision": 0.7426,
+      "false_flag_rate": 0.098
+     }
+    },
+    "mean_word_err_on_correct": 0.3131,
+    "share_correct_with_any_word_error": 0.5462,
+    "ms_per_clip": 74.4,
+    "realtime_factor": 0.0191
+   },
+   "whisper": {
+    "model": "whisper",
+    "n": 786,
+    "word_err": {
+     "auroc": 0.643,
+     "at_ffr_5pct": {
+      "threshold": 1.0,
+      "recall_in_correct": 0.0,
+      "precision": NaN,
+      "false_flag_rate": 0.0
+     },
+     "at_ffr_10pct": {
+      "threshold": 1.0,
+      "recall_in_correct": 0.0,
+      "precision": NaN,
+      "false_flag_rate": 0.0
+     }
+    },
+    "diac_err": {
+     "auroc": 0.6679,
+     "at_ffr_5pct": {
+      "threshold": 0.6818,
+      "recall_in_correct": 0.1002,
+      "precision": 0.7288,
+      "false_flag_rate": 0.0448
+     },
+     "at_ffr_10pct": {
+      "threshold": 0.6275,
+      "recall_in_correct": 0.1585,
+      "precision": 0.6667,
+      "false_flag_rate": 0.0952
+     }
+    },
+    "mean_word_err_on_correct": 0.6073,
+    "share_correct_with_any_word_error": 0.8739,
+    "ms_per_clip": 1464.3,
+    "realtime_factor": 0.3768
+   },
+   "whisper_prompt": {
+    "model": "whisper_prompt",
+    "n": 786,
+    "word_err": {
+     "auroc": 0.6011,
+     "at_ffr_5pct": {
+      "threshold": 1.0,
+      "recall_in_correct": 0.0,
+      "precision": NaN,
+      "false_flag_rate": 0.0
+     },
+     "at_ffr_10pct": {
+      "threshold": 1.0,
+      "recall_in_correct": 0.0,
+      "precision": NaN,
+      "false_flag_rate": 0.0
+     }
+    },
+    "diac_err": {
+     "auroc": 0.6255,
+     "at_ffr_5pct": {
+      "threshold": 0.697,
+      "recall_in_correct": 0.0559,
+      "precision": 0.6,
+      "false_flag_rate": 0.0448
+     },
+     "at_ffr_10pct": {
+      "threshold": 0.6061,
+      "recall_in_correct": 0.1352,
+      "precision": 0.6237,
+      "false_flag_rate": 0.098
+     }
+    },
+    "mean_word_err_on_correct": 0.5712,
+    "share_correct_with_any_word_error": 0.8459,
+    "ms_per_clip": 1567.8,
+    "realtime_factor": 0.4034
+   }
+  }
+ },
+ "tajweed_qdat_bench": {
+  "n": 159,
+  "models": {
+   "obadx_muaalem-model-v3_1": {
+    "phoneme_error_rate_mean": 0.0561,
+    "realtime_factor_cpu4": 0.251,
+    "rules": {
+     "qalo_alif_len": {
+      "n_compared": 158,
+      "exact": 0.949,
+      "within_1": 0.975,
+      "spearman_pred_vs_annotated": 0.921,
+      "annotated_counts": {
+       "0": 2,
+       "1": 1,
+       "2": 153,
+       "3": 2
+      }
+     },
+     "qalo_waw_len": {
+      "n_compared": 158,
+      "exact": 0.867,
+      "within_1": 0.975,
+      "spearman_pred_vs_annotated": 0.784,
+      "annotated_counts": {
+       "0": 6,
+       "1": 3,
+       "2": 138,
+       "3": 11
+      }
+     },
+     "laa_alif_len": {
+      "n_compared": 158,
+      "exact": 0.924,
+      "within_1": 0.968,
+      "spearman_pred_vs_annotated": 0.901,
+      "annotated_counts": {
+       "2": 154,
+       "3": 4
+      }
+     },
+     "separate_madd": {
+      "n_compared": 158,
+      "exact": 0.772,
+      "within_1": 0.943,
+      "spearman_pred_vs_annotated": 0.744,
+      "annotated_counts": {
+       "2": 39,
+       "3": 17,
+       "4": 89,
+       "5": 8,
+       "6": 5
+      }
+     },
+     "noon_moshaddadah_len": {
+      "n_compared": 158,
+      "exact": 0.873,
+      "within_1": 1.0,
+      "spearman_pred_vs_annotated": 0.943,
+      "annotated_counts": {
+       "2": 28,
+       "3": 12,
+       "4": 118
+      }
+     },
+     "noon_mokhfah_len": {
+      "n_compared": 158,
+      "exact": 0.703,
+      "within_1": 0.715,
+      "spearman_pred_vs_annotated": 0.593,
+      "annotated_counts": {
+       "0": 93,
+       "2": 1,
+       "3": 64
+      }
+     },
+     "allam_alif_len": {
+      "n_compared": 158,
+      "exact": 0.899,
+      "within_1": 0.962,
+      "spearman_pred_vs_annotated": 0.751,
+      "annotated_counts": {
+       "2": 157,
+       "3": 1
+      }
+     },
+     "madd_aared_len": {
+      "n_compared": 158,
+      "exact": 0.728,
+      "within_1": 0.772,
+      "spearman_pred_vs_annotated": 0.726,
+      "annotated_counts": {
+       "0": 1,
+       "2": 73,
+       "3": 1,
+       "4": 80,
+       "5": 1,
+       "6": 2
+      }
+     },
+     "qalqalah": {
+      "n_compared": 158,
+      "exact": 0.937,
+      "within_1": 1.0,
+      "spearman_pred_vs_annotated": 0.839,
+      "annotated_counts": {
+       "0": 58,
+       "1": 100
+      }
+     }
+    }
+   },
+   "uabbas79_quran-phoneme-w2v-bert": {
+    "phoneme_error_rate_mean": 0.046,
+    "realtime_factor_cpu4": 0.175,
+    "rules": {
+     "qalo_alif_len": {
+      "n_compared": 158,
+      "exact": 0.968,
+      "within_1": 0.987,
+      "spearman_pred_vs_annotated": 0.932,
+      "annotated_counts": {
+       "0": 2,
+       "1": 1,
+       "2": 153,
+       "3": 2
+      }
+     },
+     "qalo_waw_len": {
+      "n_compared": 158,
+      "exact": 0.892,
+      "within_1": 0.981,
+      "spearman_pred_vs_annotated": 0.838,
+      "annotated_counts": {
+       "0": 6,
+       "1": 3,
+       "2": 138,
+       "3": 11
+      }
+     },
+     "laa_alif_len": {
+      "n_compared": 158,
+      "exact": 0.975,
+      "within_1": 1.0,
+      "spearman_pred_vs_annotated": 0.978,
+      "annotated_counts": {
+       "2": 154,
+       "3": 4
+      }
+     },
+     "separate_madd": {
+      "n_compared": 158,
+      "exact": 0.797,
+      "within_1": 0.956,
+      "spearman_pred_vs_annotated": 0.729,
+      "annotated_counts": {
+       "2": 39,
+       "3": 17,
+       "4": 89,
+       "5": 8,
+       "6": 5
+      }
+     },
+     "noon_moshaddadah_len": {
+      "n_compared": 158,
+      "exact": 0.81,
+      "within_1": 0.956,
+      "spearman_pred_vs_annotated": 0.843,
+      "annotated_counts": {
+       "2": 28,
+       "3": 12,
+       "4": 118
+      }
+     },
+     "noon_mokhfah_len": {
+      "n_compared": 158,
+      "exact": 0.658,
+      "within_1": 0.684,
+      "spearman_pred_vs_annotated": 0.601,
+      "annotated_counts": {
+       "0": 93,
+       "2": 1,
+       "3": 64
+      }
+     },
+     "allam_alif_len": {
+      "n_compared": 158,
+      "exact": 0.981,
+      "within_1": 0.987,
+      "spearman_pred_vs_annotated": 0.986,
+      "annotated_counts": {
+       "2": 157,
+       "3": 1
+      }
+     },
+     "madd_aared_len": {
+      "n_compared": 158,
+      "exact": 0.778,
+      "within_1": 0.823,
+      "spearman_pred_vs_annotated": 0.754,
+      "annotated_counts": {
+       "0": 1,
+       "2": 73,
+       "3": 1,
+       "4": 80,
+       "5": 1,
+       "6": 2
+      }
+     },
+     "qalqalah": {
+      "n_compared": 158,
+      "exact": 0.753,
+      "within_1": 1.0,
+      "spearman_pred_vs_annotated": 0.597,
+      "annotated_counts": {
+       "0": 58,
+       "1": 100
+      }
+     }
+    }
+   },
+   "obadx_muaalem-model-v3_2": {
+    "phoneme_error_rate_mean": 0.06,
+    "realtime_factor_cpu4": 0.164,
+    "rules": {
+     "qalo_alif_len": {
+      "n_compared": 158,
+      "exact": 0.937,
+      "within_1": 0.968,
+      "spearman_pred_vs_annotated": 0.897,
+      "annotated_counts": {
+       "0": 2,
+       "1": 1,
+       "2": 153,
+       "3": 2
+      }
+     },
+     "qalo_waw_len": {
+      "n_compared": 158,
+      "exact": 0.867,
+      "within_1": 0.975,
+      "spearman_pred_vs_annotated": 0.815,
+      "annotated_counts": {
+       "0": 6,
+       "1": 3,
+       "2": 138,
+       "3": 11
+      }
+     },
+     "laa_alif_len": {
+      "n_compared": 158,
+      "exact": 0.93,
+      "within_1": 0.968,
+      "spearman_pred_vs_annotated": 0.921,
+      "annotated_counts": {
+       "2": 154,
+       "3": 4
+      }
+     },
+     "separate_madd": {
+      "n_compared": 158,
+      "exact": 0.766,
+      "within_1": 0.937,
+      "spearman_pred_vs_annotated": 0.746,
+      "annotated_counts": {
+       "2": 39,
+       "3": 17,
+       "4": 89,
+       "5": 8,
+       "6": 5
+      }
+     },
+     "noon_moshaddadah_len": {
+      "n_compared": 158,
+      "exact": 0.886,
+      "within_1": 0.994,
+      "spearman_pred_vs_annotated": 0.882,
+      "annotated_counts": {
+       "2": 28,
+       "3": 12,
+       "4": 118
+      }
+     },
+     "noon_mokhfah_len": {
+      "n_compared": 158,
+      "exact": 0.677,
+      "within_1": 0.696,
+      "spearman_pred_vs_annotated": 0.586,
+      "annotated_counts": {
+       "0": 93,
+       "2": 1,
+       "3": 64
+      }
+     },
+     "allam_alif_len": {
+      "n_compared": 158,
+      "exact": 0.911,
+      "within_1": 0.956,
+      "spearman_pred_vs_annotated": 0.808,
+      "annotated_counts": {
+       "2": 157,
+       "3": 1
+      }
+     },
+     "madd_aared_len": {
+      "n_compared": 158,
+      "exact": 0.703,
+      "within_1": 0.747,
+      "spearman_pred_vs_annotated": 0.714,
+      "annotated_counts": {
+       "0": 1,
+       "2": 73,
+       "3": 1,
+       "4": 80,
+       "5": 1,
+       "6": 2
+      }
+     },
+     "qalqalah": {
+      "n_compared": 158,
+      "exact": 0.93,
+      "within_1": 1.0,
+      "spearman_pred_vs_annotated": 0.818,
+      "annotated_counts": {
+       "0": 58,
+       "1": 100
+      }
+     }
+    }
+   }
+  }
+ },
+ "streaming_fastconf": {
+  "n_recitations": 120,
+  "tick_s": 0.5,
+  "longest_recitation_s": 14.2,
+  "tick_ms_p50": 51.4,
+  "tick_ms_p95": 104.2,
+  "tick_ms_max": 157.9,
+  "stable_share": 0.587,
+  "final_matches_full_run": 1.0
+ },
+ "model_revisions": {
+  "obadx/muaalem-model-v3_1": "87233531e477b7f06f3f3de09b12f40d158535c2",
+  "obadx/muaalem-model-v3_2": "c878d76cacfe82adba0ca345fcac8f852c11a517",
+  "uabbas79/quran-phoneme-w2v-bert": "2389666937931bbedf3a5361ce8703575b93db06",
+  "tarteel-ai/whisper-base-ar-quran": "5c3c53fdf9272c4f6ee0bee09a1e5a4a615ee25c",
+  "ridloabelian/quran-recitation-align-v2-onnx": "onnx sha256 3c37ad6d22327fc4cb992b99b14e0c83b2e7107407b54a4368861f6f73c8a97b",
+  "mrmuminov/quran-fastconformer-ctc-ar": "main as of 2026-12-27 (onnx/model_int8.onnx)"
+ }
+}
