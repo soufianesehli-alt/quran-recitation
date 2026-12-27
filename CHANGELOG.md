@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — Plan for a phonetic (CTC) engine (2026-12-27)
+- `docs/CTC_PLAN.md`: verified survey of Quran CTC/phoneme models, datasets and tools (licences
+  read on 2026-12-27), target architecture (streaming word CTC + phoneme CTC at each waqf),
+  stages A–E with decision gates, and the product-owner decisions needed (QML licence,
+  commercial or free, GPU budget, muqriʾ). Proposal only: nothing downloaded or trained.
+
 ## [Unreleased] — Phase 3 fix: speed and capture (2026-11-08)
 - Field report (S22 Ultra): too slow, recitation not captured easily.
 - Runtime ARM CPU variants (dotprod/fp16/i8mm/SVE), encoder window sized to the clip, greedy
