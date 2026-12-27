@@ -59,51 +59,114 @@ def spearman(x, y) -> float:
     return float(np.corrcoef(rx, ry)[0, 1])
 
 
-def count_in_word(transcript: str, word_index: int, letter: str) -> int | None:
-    words = transcript.split()
-    if len(words) != 8:
-        return None
-    return words[word_index].count(letter)
+def word_spans(ref_words: list[str]) -> list[int]:
+    """Word index of every character of the reference written without spaces."""
+    out = []
+    for wi, w in enumerate(ref_words):
+        out += [wi] * len(w)
+    return out
+
+
+def align_to_reference(pred: str, ref: str) -> list[int]:
+    """Map each predicted character to a reference character position (Levenshtein path).
+    Inserted characters are attached to the previous reference position."""
+    n, m = len(pred), len(ref)
+    dp = np.zeros((n + 1, m + 1), dtype=np.int32)
+    dp[:, 0] = np.arange(n + 1)
+    dp[0, :] = np.arange(m + 1)
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            dp[i, j] = min(dp[i - 1, j] + 1, dp[i, j - 1] + 1, dp[i - 1, j - 1] + (pred[i - 1] != ref[j - 1]))
+    pos = [0] * n
+    i, j = n, m
+    while i > 0:
+        if j > 0 and dp[i, j] == dp[i - 1, j - 1] + (pred[i - 1] != ref[j - 1]):
+            pos[i - 1] = j - 1
+            i, j = i - 1, j - 1
+        elif j > 0 and dp[i, j] == dp[i, j - 1] + 1:
+            j -= 1
+        else:
+            pos[i - 1] = max(0, j - 1)
+            i -= 1
+    return pos
+
+
+def rule_counts(pred: str, ref_transcript: str) -> tuple[dict, dict]:
+    """Counts of each rule's letter in its word, for the reference and for the prediction
+    (prediction characters are assigned to words by alignment, as the model emits no spaces)."""
+    ref_words = ref_transcript.split()
+    if len(ref_words) != 8:
+        return {}, {}
+    ref = "".join(ref_words)
+    spans = word_spans(ref_words)
+    pred = pred.replace(" ", "")
+    pos = align_to_reference(pred, ref)
+    pred_words = [""] * 8
+    for ch, p in zip(pred, pos):
+        pred_words[spans[p]] += ch
+    rc, pc = {}, {}
+    for rule, (wi, letter) in RULES.items():
+        rc[rule] = ref_words[wi].count(letter)
+        pc[rule] = pred_words[wi].count(letter)
+    return rc, pc
 
 
 class PhonemeModel:
-    def __init__(self, path: Path):
+    """Loads a w2v-BERT CTC phoneme model with the standard transformers class only. For the
+    Muaalem multi-level checkpoints, the shared encoder and the `phonemes` head are loaded into
+    Wav2Vec2BertForCTC (the sifat heads are not used here)."""
+
+    def __init__(self, path: Path, feature_extractor_dir: Path):
         import torch
-        from transformers import AutoFeatureExtractor, Wav2Vec2BertForCTC
+        from safetensors.torch import load_file
+        from transformers import AutoFeatureExtractor, Wav2Vec2BertConfig, Wav2Vec2BertForCTC
 
         torch.set_num_threads(4)
         self.torch = torch
-        self.fe = AutoFeatureExtractor.from_pretrained(path)
-        self.model = Wav2Vec2BertForCTC.from_pretrained(path).eval()
-        vocab = json.loads((path / "vocab.json").read_text(encoding="utf-8"))
+        self.fe = AutoFeatureExtractor.from_pretrained(feature_extractor_dir)
+        cfg = json.loads((path / "config.json").read_text(encoding="utf-8"))
+        vocab = json.loads((path / "vocab.json").read_text(encoding="utf-8"))["phonemes"]
+        state = load_file(str(path / "model.safetensors"))
+        if "level_to_lm_head.phonemes.weight" in state:
+            state = {("lm_head." + k.split(".")[-1]) if k.startswith("level_to_lm_head.phonemes.") else k: v
+                     for k, v in state.items() if not k.startswith("level_to_lm_head.") or ".phonemes." in k}
+        keep = {k: v for k, v in cfg.items() if k not in ("architectures", "model_type", "level_to_vocab_size", "auto_map")}
+        keep["vocab_size"] = len(vocab)
+        config = Wav2Vec2BertConfig(**keep)
+        self.model = Wav2Vec2BertForCTC(config)
+        missing, unexpected = self.model.load_state_dict(state, strict=False)
+        missing = [k for k in missing if "masked_spec_embed" not in k]
+        if missing or unexpected:
+            raise SystemExit(f"weights do not match: missing={missing[:5]} unexpected={unexpected[:5]}")
+        self.model.eval()
         self.id2tok = {i: t for t, i in vocab.items()}
-        self.blank = self.model.config.pad_token_id
+        self.blank = vocab.get("[PAD]", 0)
 
     def transcribe(self, wav: np.ndarray) -> str:
         feats = self.fe(wav, sampling_rate=16000, return_tensors="pt")
         with self.torch.inference_mode():
             logits = self.model(**feats).logits[0]
-        ids = logits.argmax(-1).tolist()
         out, prev = [], None
-        for i in ids:
+        for i in logits.argmax(-1).tolist():
             if i != prev and i != self.blank:
-                tok = self.id2tok.get(i, "")
-                out.append(" " if tok in ("|", "<space>") else tok)
+                out.append(self.id2tok.get(i, ""))
             prev = i
-        return " ".join("".join(out).split())
+        return "".join(out)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--eval", type=Path, required=True, help="evalset dir with qdat.jsonl and wav/")
     ap.add_argument("--model", type=Path, action="append", required=True)
+    ap.add_argument("--feature-extractor", type=Path, required=True,
+                    help="dir with the w2v-BERT 2.0 preprocessor_config.json")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     items = [json.loads(l) for l in (a.eval / "qdat.jsonl").read_text(encoding="utf-8").splitlines()]
 
     report = {"n": len(items), "models": {}}
     for mp in a.model:
-        m = PhonemeModel(mp)
+        m = PhonemeModel(mp, a.feature_extractor)
         rows, t_total, dur_total = [], 0.0, 0.0
         for it in items:
             wav, _ = sf.read(a.eval / it["wav"], dtype="float32")
@@ -113,25 +176,21 @@ def main() -> None:
             dur_total += len(wav) / 16000
             rows.append({"id": it["id"], "pred": pred, "ref": it["phonetic_transcript"],
                          **{k: it[k] for k in RULES}})
-        per_rule = {}
-        for rule, (wi, letter) in RULES.items():
-            pc, rc = [], []
-            for r in rows:
-                p = count_in_word(r["pred"], wi, letter)
-                q = count_in_word(r["ref"], wi, letter)
-                if p is None or q is None:
-                    continue
+        per_rule = {rule: ([], []) for rule in RULES}
+        for r in rows:
+            rc, pc = rule_counts(r["pred"], r["ref"])
+            for rule in rc:
+                p, q = pc[rule], rc[rule]
                 if rule == "qalqalah":
                     p, q = int(p > 0), int(q > 0)
-                pc.append(p)
-                rc.append(q)
+                per_rule[rule][0].append(p)
+                per_rule[rule][1].append(q)
+        for rule, (pc, rc) in list(per_rule.items()):
             n = len(pc)
-            exact = sum(p == q for p, q in zip(pc, rc))
-            near = sum(abs(p - q) <= 1 for p, q in zip(pc, rc))
             per_rule[rule] = {
                 "n_compared": n,
-                "exact": round(exact / n, 3) if n else None,
-                "within_1": round(near / n, 3) if n else None,
+                "exact": round(sum(p == q for p, q in zip(pc, rc)) / n, 3) if n else None,
+                "within_1": round(sum(abs(p - q) <= 1 for p, q in zip(pc, rc)) / n, 3) if n else None,
                 "spearman_pred_vs_annotated": round(spearman(pc, rc), 3) if n else None,
                 "annotated_counts": dict(sorted({str(v): rc.count(v) for v in set(rc)}.items())),
             }
@@ -139,7 +198,6 @@ def main() -> None:
                for r in rows]
         report["models"][mp.name] = {
             "phoneme_error_rate_mean": round(float(np.mean(per)), 4),
-            "share_8_words": round(sum(len(r["pred"].split()) == 8 for r in rows) / len(rows), 3),
             "realtime_factor_cpu4": round(t_total / dur_total, 3),
             "rules": per_rule,
             "examples": rows[:5],
