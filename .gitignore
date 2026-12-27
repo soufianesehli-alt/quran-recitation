@@ -32,3 +32,5 @@ app/android/app/release/
 *.flac
 training/data/
 eval/audio/
+eval/data/
+eval/results/*.json.full
