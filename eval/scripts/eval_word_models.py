@@ -299,14 +299,15 @@ class FastConf:
 
 
 class Whisper:
-    def __init__(self, prompt: bool):
+    def __init__(self, prompt: bool, local_dir: Path):
         import torch
         from transformers import WhisperForConditionalGeneration, WhisperProcessor
 
         torch.set_num_threads(4)
-        rev = "5c3c53fdf9272c4f6ee0bee09a1e5a4a615ee25c"  # pinned, as in tools/convert_model.py
-        self.proc = WhisperProcessor.from_pretrained("tarteel-ai/whisper-base-ar-quran", revision=rev)
-        self.model = WhisperForConditionalGeneration.from_pretrained("tarteel-ai/whisper-base-ar-quran", revision=rev).eval()
+        # Files of tarteel-ai/whisper-base-ar-quran at the pinned revision 5c3c53fd (same as
+        # tools/convert_model.py), downloaded beforehand and sha256-checked.
+        self.proc = WhisperProcessor.from_pretrained(local_dir)
+        self.model = WhisperForConditionalGeneration.from_pretrained(local_dir, use_safetensors=False).eval()
         self.prompt = prompt
         self.name = "whisper_prompt" if prompt else "whisper"
         self.torch = torch
@@ -395,8 +396,8 @@ def main() -> None:
     builders = {
         "ridlo": lambda: Ridlo(a.models / "ridlo"),
         "fastconf": lambda: FastConf(a.models / "fastconf"),
-        "whisper": lambda: Whisper(prompt=False),
-        "whisper_prompt": lambda: Whisper(prompt=True),
+        "whisper": lambda: Whisper(prompt=False, local_dir=a.models / "tarteel"),
+        "whisper_prompt": lambda: Whisper(prompt=True, local_dir=a.models / "tarteel"),
     }
     results = {"n_items": len(items), "n_mapped": len(mapped), "models": {}, "per_clip": {}}
     for name in a.only.split(","):
